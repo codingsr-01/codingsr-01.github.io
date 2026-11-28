@@ -11,92 +11,150 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: the front matter of a paper (affiliation, name, abstract, keywords), then project entries
-   grouped by area: a meta column (course, year, team) beside the content; public projects carry their figure. */
+/* Layout: sticky section nav; a full-width hero where a live sketch of a federated network spreads information
+   (the subject of the PhD); then the paper-like abstract and the sections, each entry with a meta column. */
 :root {
   --bg: #fbfcfd;
   --surface: #ffffff;
+  --hero: #f3f7fb;
   --ink: #141a21;
   --muted: #56616d;
   --rule: #dce3ea;
   --accent: #1d68c7;
   --accent-soft: #e8f1fc;
+  --spark: #e0662a;
+  --conf: #0f7d63;
+  --conf-soft: #e3f4ee;
   --chip: #eff3f7;
   --note: #9a5b12;
   --note-bg: #fdf6ec;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1117; --surface: #141a22; --ink: #e7ecf1; --muted: #9ba7b3; --rule: #28313b;
-    --accent: #5ea3f2; --accent-soft: #15263b; --chip: #1a222c; --note: #e7a95a; --note-bg: #231a0f;
+    --bg: #0d1117; --surface: #141a22; --hero: #0f1620; --ink: #e7ecf1; --muted: #9ba7b3; --rule: #28313b;
+    --accent: #5ea3f2; --accent-soft: #15263b; --spark: #f0884f; --conf: #45c79f; --conf-soft: #10291f;
+    --chip: #1a222c; --note: #e7a95a; --note-bg: #231a0f;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1117; --surface: #141a22; --ink: #e7ecf1; --muted: #9ba7b3; --rule: #28313b;
-  --accent: #5ea3f2; --accent-soft: #15263b; --chip: #1a222c; --note: #e7a95a; --note-bg: #231a0f;
+  --bg: #0d1117; --surface: #141a22; --hero: #0f1620; --ink: #e7ecf1; --muted: #9ba7b3; --rule: #28313b;
+  --accent: #5ea3f2; --accent-soft: #15263b; --spark: #f0884f; --conf: #45c79f; --conf-soft: #10291f;
+  --chip: #1a222c; --note: #e7a95a; --note-bg: #231a0f;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--body); font-size: 17px; line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap, .topbar-inner, .hero-inner {
+  max-width: calc(1040px + 32px); margin: 0 auto;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
 }
-.wrap { max-width: 1040px; margin: 0 auto; padding-block: 56px 40px; display: grid; gap: 72px; }
+.wrap { padding-block: 56px 40px; display: grid; gap: 72px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
 .label { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section { scroll-margin-top: 76px; }
 
-/* ---------- front matter ---------- */
-.front { display: grid; grid-template-columns: auto 1fr; gap: 28px 40px; align-items: start; }
-.photo {
-  display: block; width: 148px; height: auto; aspect-ratio: 1; max-width: 100%; border-radius: 50%;
-  object-fit: cover; background: var(--chip); border: 1px solid var(--rule);
+/* ---------- sticky nav ---------- */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--rule);
 }
-.who { display: grid; gap: 10px; min-width: 0; }
+@supports (backdrop-filter: blur(8px)) {
+  .topbar { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); }
+}
+.topbar-inner { display: flex; align-items: center; gap: 18px; min-height: 58px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.08rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.topbar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a {
+  font-size: 14.5px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap;
+  padding: 6px 10px; border-radius: 7px;
+}
+.topbar nav a:hover { color: var(--ink); background: var(--chip); }
+.topbar nav a.active { color: var(--accent); background: var(--accent-soft); }
+.theme-toggle {
+  flex: none; width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 9px; background: var(--surface); color: var(--ink);
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; background: var(--hero); border-bottom: 1px solid var(--rule); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--hero) 0%, var(--hero) 34%, transparent 72%);
+}
+.hero-inner {
+  position: relative; z-index: 1; padding-block: 76px 70px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px 40px; align-items: center;
+}
+.photo {
+  display: block; width: 172px; height: auto; aspect-ratio: 1; max-width: 100%; border-radius: 50%;
+  object-fit: cover; background: var(--chip);
+  box-shadow: 0 0 0 6px var(--hero), 0 0 0 7px var(--rule), 0 18px 40px -18px rgba(20, 40, 70, .45);
+}
+.who { display: grid; gap: 10px; min-width: 0; max-width: 640px; }
 .affil { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .affil sup { color: var(--accent); }
-h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: .95; letter-spacing: -.035em; font-weight: 700; }
-.role { font-size: 1.15rem; color: var(--muted); margin: 0; }
+h1 { font-size: clamp(2.7rem, 7.4vw, 5rem); line-height: .95; letter-spacing: -.04em; font-weight: 700; }
+h1 sup { font-size: .32em; color: var(--accent); vertical-align: super; letter-spacing: 0; }
+.role { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 34em; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
-  border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 9px; background: var(--surface); color: var(--ink);
   font: 500 15px var(--body); text-decoration: none; cursor: pointer;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn svg { width: 16px; height: 16px; flex: none; }
-.btn.todo { border-style: dashed; border-color: var(--note); color: var(--note); background: var(--note-bg); cursor: default; }
+.hero-note {
+  position: absolute; right: var(--gutter-r); bottom: 12px; z-index: 1;
+  background: color-mix(in srgb, var(--hero) 88%, transparent); padding: 4px 8px; border-radius: 6px;
+  font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: right; line-height: 1.4;
+}
+.hero-note i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--spark); margin-right: 6px; vertical-align: 0; font-style: normal; }
+
 .email { font-family: var(--mono); font-size: 14px; }
-.abstract { grid-column: 1 / -1; display: grid; gap: 12px; max-width: 72ch; }
+.abstract { display: grid; gap: 12px; max-width: 72ch; }
 .abstract p { margin: 0; }
 .kw { font-size: 15px; color: var(--muted); }
 .kw b { color: var(--ink); font-weight: 600; }
 
 /* ---------- sections ---------- */
 section { display: grid; gap: 28px; }
-.sec-head { display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 22px; }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -.02em; }
+.sec-head { display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 22px; position: relative; }
+.sec-head::before { content: ""; position: absolute; top: -1px; left: 0; width: 56px; height: 3px; background: var(--accent); border-radius: 0 0 3px 3px; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.35rem); letter-spacing: -.025em; }
 .sec-head p { margin: 0; color: var(--muted); max-width: 70ch; }
 
-.todo-box {
-  border: 2px dashed var(--note); background: var(--note-bg); color: var(--ink);
-  border-radius: 10px; padding: 18px 20px; display: grid; gap: 6px;
-}
-.todo-box .label { color: var(--note); }
-.todo-box ul { margin: 0; padding-left: 20px; }
-
 /* ---------- research ---------- */
-.lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px 36px; }
-.line { display: grid; gap: 8px; align-content: start; border-top: 3px solid var(--accent); padding-top: 14px; }
-.line h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
+.lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.line {
+  display: grid; gap: 8px; align-content: start; padding: 18px 18px 20px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--accent);
+}
+.line h3 { font-size: 1.28rem; line-height: 1.2; letter-spacing: -.01em; }
 .line p { margin: 0; color: var(--muted); }
 .pubs { display: grid; gap: 12px; }
 .publist, .timeline { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -105,16 +163,20 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -.02em; }
   padding: 18px 0; border-top: 1px solid var(--rule);
 }
 .publist li > div, .timeline li > div { display: grid; gap: 4px; min-width: 0; }
-.publist cite { font-style: normal; font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; }
+.publist cite { font-style: normal; font-family: var(--display); font-weight: 600; font-size: 1.14rem; line-height: 1.3; }
 .publist .authors { color: var(--ink); }
 .publist .venue { color: var(--muted); font-style: italic; }
 .publist a { width: fit-content; font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
 .kind, .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
-.kind.review { color: var(--note); }
+.kind { width: fit-content; height: fit-content; padding: 3px 9px; border-radius: 6px; background: var(--chip); }
+.kind.journal { background: var(--accent-soft); color: var(--accent); }
+.kind.conf { background: var(--conf-soft); color: var(--conf); }
+.kind.review { background: var(--note-bg); color: var(--note); }
 .timeline h3 { font-size: 1.25rem; line-height: 1.25; }
 .timeline p { margin: 0; }
 .timeline .where { color: var(--muted); }
 .timeline cite { font-style: italic; }
+.timeline li { position: relative; }
 @media (max-width: 720px) {
   .publist li, .timeline li { grid-template-columns: 1fr; }
 }
@@ -124,8 +186,13 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -.02em; }
 .area > h3 { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; }
 .entry {
   display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 36px;
-  padding: 26px 0; border-top: 1px solid var(--rule);
+  padding: 26px 0; border-top: 1px solid var(--rule); position: relative; isolation: isolate;
 }
+.entry::before {
+  content: ""; position: absolute; inset: 0 -14px; z-index: -1; border-radius: 0 0 10px 10px; opacity: 0;
+  background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
+}
+.entry:hover::before { opacity: 1; }
 .meta { display: grid; gap: 6px; align-content: start; font-family: var(--mono); font-size: 13px; color: var(--muted); line-height: 1.45; }
 .meta .course { color: var(--ink); }
 .status { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
@@ -133,24 +200,25 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -.02em; }
 .status.private { background: var(--chip); color: var(--muted); }
 .status svg { width: 12px; height: 12px; }
 .body { display: grid; gap: 12px; min-width: 0; }
-.entry h4 { font-family: var(--display); font-size: 1.45rem; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.entry h4 { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
 .entry h4 a { color: inherit; text-decoration: none; }
 .entry h4 a:hover { color: var(--accent); }
 .body p { margin: 0; max-width: 68ch; }
 .result {
   font-family: var(--mono); font-size: 14px; color: var(--ink);
-  border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; font-variant-numeric: tabular-nums;
+  border-left: 3px solid var(--spark); padding: 2px 0 2px 12px; font-variant-numeric: tabular-nums;
 }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
 .chips li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--chip); color: var(--ink); }
 .figure { margin: 8px 0 0; display: grid; gap: 8px; }
-.figure .frame { background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.figure .frame { background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; overflow-x: auto; }
 .figure img { display: block; width: 100%; height: auto; max-width: 100%; }
 .figure figcaption { font-size: 14px; color: var(--muted); }
 /* on wide screens figures use the meta column too, so their labels stay readable */
 @media (min-width: 721px) { .figure { margin-left: calc(-1 * (210px + 36px)); } }
 @media (max-width: 720px) { .figure figcaption::after { content: " Tap the figure to open it at full size."; } }
 .repo-link { font-weight: 600; width: fit-content; }
+.repo-link::after { content: " \2192"; }
 
 /* theme-aware figures: same selectors as the colour tokens */
 .on-dark { display: none !important; }
@@ -160,35 +228,63 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -.02em; }
 }
 :root[data-theme="dark"] .on-light { display: none !important; }
 :root[data-theme="dark"] .on-dark { display: block !important; }
+:root[data-theme="light"] .on-light { display: block !important; }
+:root[data-theme="light"] .on-dark { display: none !important; }
 
 /* ---------- skills & contact ---------- */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px 32px; }
 .skills div { display: grid; gap: 8px; align-content: start; }
-.contact { display: grid; gap: 14px; }
+.contact {
+  display: grid; gap: 14px; padding: 24px; border-radius: 14px; background: var(--hero); border: 1px solid var(--rule);
+}
 .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.contact .email { font-size: 16px; }
 .copied { font-family: var(--mono); font-size: 13px; color: var(--accent); min-width: 60px; }
-footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
 @media (max-width: 720px) {
-  .front { grid-template-columns: 1fr; }
-  .photo { width: 112px; }
+  .hero-inner { grid-template-columns: 1fr; padding-block: 44px 64px; }
+  .hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--hero) 55%, transparent) 0%, var(--hero) 62%); }
+  .photo { width: 120px; }
+  .brand { display: none; }
+  .topbar nav { margin-left: 0; gap: 0; }
+  .topbar nav a { font-size: 13.5px; padding: 6px 6px; }
+  .topbar-inner { gap: 8px; }
   .entry { grid-template-columns: 1fr; gap: 12px; }
-  .meta { grid-auto-flow: row; }
   .wrap { padding-block: 36px 28px; gap: 56px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn { transition: border-color .15s, color .15s; }
+  html { scroll-behavior: smooth; }
+  .btn, .theme-toggle, .topbar nav a { transition: border-color .15s, color .15s, background-color .15s; }
+  .entry::before { transition: opacity .2s; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">Silvio Raso<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light or dark theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
 
-  <header class="front">
+<div class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="hero-inner">
     <img class="photo" src="img/photo.jpg" alt="Silvio Raso" width="480" height="480">
     <div class="who">
       <div class="affil"><sup>1</sup> DIMES, University of Calabria, Rende, Italy</div>
-      <h1>Silvio Raso<sup style="font-size:.35em;color:var(--accent);vertical-align:super">1</sup></h1>
+      <h1>Silvio Raso<sup>1</sup></h1>
       <p class="role">PhD student in Information and Communication Technologies. MSc in Computer Engineering, 2024.</p>
       <div class="links">
         <a class="btn" href="https://github.com/codingsr-01" target="_blank" rel="noopener">
@@ -199,20 +295,26 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15Zm4.94 12.24V6.17H2.54v7.22h2.4ZM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01Zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.3 0-1.88.72-2.2 1.22v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.43Z"/></svg>
           LinkedIn
         </a>
-        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">
+        <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>
           CV (PDF)
         </a>
       </div>
     </div>
+  </div>
+  <div class="hero-note" aria-hidden="true"><i></i>information spreading across a federated network<br>each cluster is one server</div>
+</div>
 
+<div class="wrap">
+
+  <section id="about" aria-label="About">
     <div class="abstract">
       <span class="label">Abstract</span>
       <p>I am a PhD student in Information and Communication Technologies at DIMES, the Department of Computer Engineering, Modeling, Electronics and Systems Engineering of the University of Calabria, where I received my MSc in Computer Engineering in 2024. I am a computer engineer focused on opinion dynamics and information diffusion across federated social media platforms. My research combines machine learning, complex networks and social media analysis to build models that help understand online communication and behavior.</p>
       <p>Below are my MSc projects, from deep generative models and anomaly detection to big-data analytics, peer-to-peer systems, hand-written SIMD code and game-playing agents. Each one is on GitHub with an abstract, its results and the instructions to run it.</p>
       <p class="kw"><b>Keywords:</b> graph-based Transformers, decentralized online social networks, federated social media, opinion dynamics, information diffusion, disinformation, complex networks, machine learning</p>
     </div>
-  </header>
+  </section>
 
   <section id="research" aria-labelledby="research-h">
     <div class="sec-head">
@@ -240,7 +342,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
       <h3 class="label">Publications</h3>
       <ol class="publist">
         <li>
-          <span class="kind">Journal, 2026</span>
+          <span class="kind journal">Journal, 2026</span>
           <div>
             <cite>Transformers for Graph-based Recommender Systems: A Survey</cite>
             <span class="authors">Zangari, L., <b>Raso, S.</b>, Tagarelli, A.</span>
@@ -249,7 +351,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
           </div>
         </li>
         <li>
-          <span class="kind">Conference, 2026</span>
+          <span class="kind conf">Conference, 2026</span>
           <div>
             <cite>Scale-Dependent Cohesion of Curated Starter Packs on Bluesky</cite>
             <span class="authors"><b>Raso, S.</b>, Arregui-Garcia, B., La Cava, L., Gallotti, R., Tagarelli, A.</span>
@@ -483,7 +585,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
     </div>
   </section>
 
-  <footer>Silvio Raso, University of Calabria.</footer>
+  <footer><span>Silvio Raso, University of Calabria.</span><span>Last updated November 2026.</span></footer>
 </div>
 
 <script>
@@ -505,6 +607,185 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
       selectAddress();
     }
   });
+})();
+</script>
+
+<script>
+/* theme toggle: remembers the choice in this browser only */
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme-toggle");
+  try { var saved = localStorage.getItem("theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  function current() {
+    var t = root.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+})();
+
+/* highlight the section in view */
+(function () {
+  var links = {}, nav = document.querySelectorAll(".topbar nav a");
+  nav.forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        nav.forEach(function (a) { a.classList.remove("active"); });
+        var a = links[e.target.id]; if (a) a.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
+/* hero: a federated network (clusters = servers) where information spreads as cascades */
+(function () {
+  var canvas = document.getElementById("net"); if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d"), hero = canvas.parentElement, root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 0, dpr = 1, nodes = [], edges = [], adj = [], pulses = [], colors = {}, running = false, visible = true, last = 0, nextCascade = 0;
+
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function readColors() {
+    var cs = getComputedStyle(root);
+    colors = { node: cs.getPropertyValue("--muted").trim(), edge: cs.getPropertyValue("--rule").trim(),
+               hub: cs.getPropertyValue("--accent").trim(), spark: cs.getPropertyValue("--spark").trim() };
+  }
+  function build() {
+    var r = rng(20241101), narrow = W < 720;
+    nodes = []; edges = []; adj = [];
+    var k = narrow ? 6 : 8, x0 = narrow ? 0.06 : 0.46, x1 = 0.96, y0 = narrow ? 0.08 : 0.1, y1 = narrow ? 0.5 : 0.8;
+    var centers = [];
+    for (var c = 0; c < k; c++) {
+      var best = null, bd = -1;
+      for (var tries = 0; tries < 30; tries++) {
+        var p = { x: (x0 + r() * (x1 - x0)) * W, y: (y0 + r() * (y1 - y0)) * H }, md = 1e9;
+        centers.forEach(function (q) { md = Math.min(md, Math.hypot(p.x - q.x, p.y - q.y)); });
+        if (md > bd) { bd = md; best = p; }
+      }
+      centers.push(best);
+    }
+    var spread = Math.max(28, Math.min(W, H) * (narrow ? 0.075 : 0.095));
+    centers.forEach(function (cc, ci) {
+      var n = 9 + Math.floor(r() * 8), start = nodes.length;
+      nodes.push({ x: cc.x, y: cc.y, c: ci, hub: true, ph: r() * 6.28, heat: 0 });
+      for (var i = 1; i < n; i++) {
+        var a = r() * 6.28, d = spread * (0.35 + r() * 0.8);
+        nodes.push({ x: cc.x + Math.cos(a) * d, y: cc.y + Math.sin(a) * d, c: ci, hub: false, ph: r() * 6.28, heat: 0 });
+      }
+      for (var j = start + 1; j < nodes.length; j++) {
+        addEdge(j, start);
+        var m = start + 1 + Math.floor(r() * (nodes.length - start - 1));
+        if (m !== j && r() < 0.55) addEdge(j, m);
+      }
+    });
+    // federation links between servers: hubs and a few users of nearby clusters
+    for (var a2 = 0; a2 < centers.length; a2++) {
+      var order = centers.map(function (q, i) { return [Math.hypot(q.x - centers[a2].x, q.y - centers[a2].y), i]; }).sort(function (u, v) { return u[0] - v[0]; });
+      for (var t = 1; t <= 2 && t < order.length; t++) {
+        var b2 = order[t][1], ha = hubOf(a2), hb = hubOf(b2);
+        addEdge(ha, hb);
+        if (r() < 0.6) addEdge(randomIn(a2, r), randomIn(b2, r));
+      }
+    }
+  }
+  function hubOf(c) { for (var i = 0; i < nodes.length; i++) if (nodes[i].c === c && nodes[i].hub) return i; return 0; }
+  function randomIn(c, r) { var ids = []; nodes.forEach(function (n, i) { if (n.c === c) ids.push(i); }); return ids[Math.floor(r() * ids.length)]; }
+  function addEdge(a, b) {
+    if (a === b) return; adj[a] = adj[a] || []; adj[b] = adj[b] || [];
+    if (adj[a].indexOf(b) >= 0) return; adj[a].push(b); adj[b].push(a); edges.push([a, b]);
+  }
+  function pos(n, t) { return [n.x + Math.sin(t / 2600 + n.ph) * 2.2, n.y + Math.cos(t / 3100 + n.ph) * 2.2]; }
+  function cascade(t) {
+    var seed = Math.floor(Math.random() * nodes.length), seen = {}; seen[seed] = true;
+    nodes[seed].heat = 1; spread(seed, t, seen, 0);
+  }
+  function spread(i, t, seen, depth) {
+    if (depth > 7) return;
+    (adj[i] || []).forEach(function (j) {
+      if (seen[j]) return;
+      var p = nodes[i].c === nodes[j].c ? 0.42 : 0.7;   // federation links carry the message further
+      if (Math.random() < p) { seen[j] = true; pulses.push({ a: i, b: j, t0: t + depth * 40 + Math.random() * 120, dur: 650 + Math.random() * 300, seen: seen, depth: depth + 1 }); }
+    });
+  }
+  function rgba(col, a) {
+    var m = /^#([0-9a-f]{6})$/i.exec(col);
+    if (!m) return col;
+    var n = parseInt(m[1], 16); return "rgba(" + (n >> 16) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    edges.forEach(function (e) {
+      var A = pos(nodes[e[0]], t), B = pos(nodes[e[1]], t), fed = nodes[e[0]].c !== nodes[e[1]].c;
+      ctx.strokeStyle = rgba(fed ? colors.hub : colors.node, fed ? 0.28 : 0.22);
+      ctx.setLineDash(fed ? [3, 4] : []);
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    pulses.forEach(function (p) {
+      var k = (t - p.t0) / p.dur; if (k < 0 || k > 1) return;
+      var A = pos(nodes[p.a], t), B = pos(nodes[p.b], t), x = A[0] + (B[0] - A[0]) * k, y = A[1] + (B[1] - A[1]) * k;
+      ctx.strokeStyle = rgba(colors.spark, 0.55); ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(x, y); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.fillStyle = colors.spark; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+    });
+    nodes.forEach(function (n) {
+      var P = pos(n, t), r = n.hub ? 4.6 : 2.6;
+      if (n.heat > 0.02) {
+        ctx.fillStyle = rgba(colors.spark, 0.18 * n.heat); ctx.beginPath(); ctx.arc(P[0], P[1], r + 9 * n.heat, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = n.heat > 0.02 ? rgba(colors.spark, 0.45 + 0.55 * n.heat) : rgba(n.hub ? colors.hub : colors.node, n.hub ? 0.75 : 0.5);
+      ctx.beginPath(); ctx.arc(P[0], P[1], r, 0, 6.283); ctx.fill();
+    });
+  }
+  function step(t) {
+    if (!running) return;
+    var dt = last ? Math.min(64, t - last) : 16; last = t;
+    if (t > nextCascade) { cascade(t); nextCascade = t + 3600 + Math.random() * 1800; }
+    pulses = pulses.filter(function (p) {
+      if (t - p.t0 >= p.dur) { nodes[p.b].heat = 1; spread(p.b, t, p.seen, p.depth); return false; }
+      return true;
+    });
+    nodes.forEach(function (n) { n.heat = Math.max(0, n.heat - dt / 2600); });
+    draw(t);
+    requestAnimationFrame(step);
+  }
+  function staticFrame() {
+    // a frozen moment of one cascade, so the idea reads without motion
+    var r = rng(7), seed = hubOf(2), seen = {}; nodes[seed].heat = 1; seen[seed] = true;
+    var frontier = [seed];
+    for (var d = 0; d < 3; d++) {
+      var nxt = [];
+      frontier.forEach(function (i) { (adj[i] || []).forEach(function (j) { if (!seen[j] && r() < 0.6) { seen[j] = true; nodes[j].heat = 1 - d * 0.28; nxt.push(j); } }); });
+      frontier = nxt;
+    }
+    draw(0);
+  }
+  function resize() {
+    var rect = hero.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.max(1, rect.width); H = Math.max(1, rect.height);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build(); pulses = [];
+    if (reduce || !running) staticFrame();
+  }
+  function setRunning(on) {
+    if (reduce) return;
+    if (on && !running) { running = true; last = 0; nextCascade = performance.now() + 600; requestAnimationFrame(step); }
+    if (!on) running = false;
+  }
+  readColors(); resize();
+  if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); }).observe(hero); else window.addEventListener("resize", resize);
+  new MutationObserver(function () { readColors(); if (!running) draw(0); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener("change", function () { readColors(); if (!running) draw(0); }) : 0); }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; setRunning(visible && !document.hidden); }).observe(hero);
+  document.addEventListener("visibilitychange", function () { setRunning(visible && !document.hidden); });
+  setRunning(true);
 })();
 </script>
 </body>
