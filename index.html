@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/photo.jpg">
+<style>html{-webkit-text-size-adjust:100%} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<title>Silvio Raso</title>
+<meta name="description" content="Silvio Raso, PhD student in Information and Communication Technologies at the University of Calabria: graph-based Transformers, decentralized online social networks, and MSc projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the front matter of a paper (affiliation, name, abstract, keywords), then project entries
+   grouped by area: a meta column (course, year, team) beside the content; public projects carry their figure. */
+:root {
+  --bg: #fbfcfd;
+  --surface: #ffffff;
+  --ink: #141a21;
+  --muted: #56616d;
+  --rule: #dce3ea;
+  --accent: #1d68c7;
+  --accent-soft: #e8f1fc;
+  --chip: #eff3f7;
+  --note: #9a5b12;
+  --note-bg: #fdf6ec;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --surface: #141a22; --ink: #e7ecf1; --muted: #9ba7b3; --rule: #28313b;
+    --accent: #5ea3f2; --accent-soft: #15263b; --chip: #1a222c; --note: #e7a95a; --note-bg: #231a0f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --surface: #141a22; --ink: #e7ecf1; --muted: #9ba7b3; --rule: #28313b;
+  --accent: #5ea3f2; --accent-soft: #15263b; --chip: #1a222c; --note: #e7a95a; --note-bg: #231a0f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 56px 40px; display: grid; gap: 72px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+.label { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- front matter ---------- */
+.front { display: grid; grid-template-columns: auto 1fr; gap: 28px 40px; align-items: start; }
+.photo {
+  display: block; width: 148px; height: auto; aspect-ratio: 1; max-width: 100%; border-radius: 50%;
+  object-fit: cover; background: var(--chip); border: 1px solid var(--rule);
+}
+.who { display: grid; gap: 10px; min-width: 0; }
+.affil { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.affil sup { color: var(--accent); }
+h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: .95; letter-spacing: -.035em; font-weight: 700; }
+.role { font-size: 1.15rem; color: var(--muted); margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink);
+  font: 500 15px var(--body); text-decoration: none; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.todo { border-style: dashed; border-color: var(--note); color: var(--note); background: var(--note-bg); cursor: default; }
+.email { font-family: var(--mono); font-size: 14px; }
+.abstract { grid-column: 1 / -1; display: grid; gap: 12px; max-width: 72ch; }
+.abstract p { margin: 0; }
+.kw { font-size: 15px; color: var(--muted); }
+.kw b { color: var(--ink); font-weight: 600; }
+
+/* ---------- sections ---------- */
+section { display: grid; gap: 28px; }
+.sec-head { display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 22px; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -.02em; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 70ch; }
+
+.todo-box {
+  border: 2px dashed var(--note); background: var(--note-bg); color: var(--ink);
+  border-radius: 10px; padding: 18px 20px; display: grid; gap: 6px;
+}
+.todo-box .label { color: var(--note); }
+.todo-box ul { margin: 0; padding-left: 20px; }
+
+/* ---------- research ---------- */
+.lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px 36px; }
+.line { display: grid; gap: 8px; align-content: start; border-top: 3px solid var(--accent); padding-top: 14px; }
+.line h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
+.line p { margin: 0; color: var(--muted); }
+.pubs { display: grid; gap: 12px; }
+.publist, .timeline { list-style: none; margin: 0; padding: 0; display: grid; }
+.publist li, .timeline li {
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 6px 36px;
+  padding: 18px 0; border-top: 1px solid var(--rule);
+}
+.publist li > div, .timeline li > div { display: grid; gap: 4px; min-width: 0; }
+.publist cite { font-style: normal; font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; }
+.publist .authors { color: var(--ink); }
+.publist .venue { color: var(--muted); font-style: italic; }
+.publist a { width: fit-content; font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
+.kind, .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
+.kind.review { color: var(--note); }
+.timeline h3 { font-size: 1.25rem; line-height: 1.25; }
+.timeline p { margin: 0; }
+.timeline .where { color: var(--muted); }
+.timeline cite { font-style: italic; }
+@media (max-width: 720px) {
+  .publist li, .timeline li { grid-template-columns: 1fr; }
+}
+
+/* ---------- projects ---------- */
+.area { display: grid; gap: 4px; }
+.area > h3 { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; }
+.entry {
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 36px;
+  padding: 26px 0; border-top: 1px solid var(--rule);
+}
+.meta { display: grid; gap: 6px; align-content: start; font-family: var(--mono); font-size: 13px; color: var(--muted); line-height: 1.45; }
+.meta .course { color: var(--ink); }
+.status { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+.status.public { background: var(--accent-soft); color: var(--accent); }
+.status.private { background: var(--chip); color: var(--muted); }
+.status svg { width: 12px; height: 12px; }
+.body { display: grid; gap: 12px; min-width: 0; }
+.entry h4 { font-family: var(--display); font-size: 1.45rem; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.entry h4 a { color: inherit; text-decoration: none; }
+.entry h4 a:hover { color: var(--accent); }
+.body p { margin: 0; max-width: 68ch; }
+.result {
+  font-family: var(--mono); font-size: 14px; color: var(--ink);
+  border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; font-variant-numeric: tabular-nums;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.chips li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--chip); color: var(--ink); }
+.figure { margin: 8px 0 0; display: grid; gap: 8px; }
+.figure .frame { background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.figure img { display: block; width: 100%; height: auto; max-width: 100%; }
+.figure figcaption { font-size: 14px; color: var(--muted); }
+.repo-link { font-weight: 600; width: fit-content; }
+
+/* theme-aware figures: same selectors as the colour tokens */
+.on-dark { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .on-light { display: none !important; }
+  :root:not([data-theme="light"]) .on-dark { display: block !important; }
+}
+:root[data-theme="dark"] .on-light { display: none !important; }
+:root[data-theme="dark"] .on-dark { display: block !important; }
+
+/* ---------- skills & contact ---------- */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px 32px; }
+.skills div { display: grid; gap: 8px; align-content: start; }
+.contact { display: grid; gap: 14px; }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.copied { font-family: var(--mono); font-size: 13px; color: var(--accent); min-width: 60px; }
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .front { grid-template-columns: 1fr; }
+  .photo { width: 112px; }
+  .entry { grid-template-columns: 1fr; gap: 12px; }
+  .meta { grid-auto-flow: row; }
+  .wrap { padding-block: 36px 28px; gap: 56px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: border-color .15s, color .15s; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="front">
+    <img class="photo" src="img/photo.jpg" alt="Silvio Raso" width="480" height="480">
+    <div class="who">
+      <div class="affil"><sup>1</sup> DIMES, University of Calabria, Rende, Italy</div>
+      <h1>Silvio Raso<sup style="font-size:.35em;color:var(--accent);vertical-align:super">1</sup></h1>
+      <p class="role">PhD student in Information and Communication Technologies. MSc in Computer Engineering, 2024.</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/codingsr-01" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/silvio-raso-4aa496339" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15Zm4.94 12.24V6.17H2.54v7.22h2.4ZM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01Zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.3 0-1.88.72-2.2 1.22v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.43Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>
+          CV (PDF)
+        </a>
+      </div>
+    </div>
+
+    <div class="abstract">
+      <span class="label">Abstract</span>
+      <p>I am a PhD student in Information and Communication Technologies at DIMES, the Department of Computer Engineering, Modeling, Electronics and Systems Engineering of the University of Calabria, where I received my MSc in Computer Engineering in 2024. I am a computer engineer focused on opinion dynamics and information diffusion across federated social media platforms. My research combines machine learning, complex networks and social media analysis to build models that help understand online communication and behavior.</p>
+      <p>Below are my MSc projects, from deep generative models and anomaly detection to big-data analytics, peer-to-peer systems, hand-written SIMD code and game-playing agents. Each one is on GitHub with an abstract, its results and the instructions to run it.</p>
+      <p class="kw"><b>Keywords:</b> graph-based Transformers, decentralized online social networks, federated social media, opinion dynamics, information diffusion, disinformation, complex networks, machine learning</p>
+    </div>
+  </header>
+
+  <section id="research" aria-labelledby="research-h">
+    <div class="sec-head">
+      <h2 id="research-h">Research</h2>
+      <p>PhD at the University of Calabria and Fondazione Bruno Kessler since November 2024, on the dynamics of opinions and information diffusion on federated social media. Member of the Machines, Languages and Networks team of the Artificial Intelligence and Data Science Lab at DIMES.</p>
+    </div>
+    <div class="lines">
+      <div class="line">
+        <span class="label">Models</span>
+        <h3>Graph-based Transformers</h3>
+        <p>Definition and development of Transformer models for graph-structured data, as part of machine learning for networked data analysis.</p>
+      </div>
+      <div class="line">
+        <span class="label">Platforms</span>
+        <h3>Decentralized online social networks</h3>
+        <p>Study and analysis of decentralized, federated social media platforms and of how people communicate on them.</p>
+      </div>
+      <div class="line">
+        <span class="label">Dynamics</span>
+        <h3>Opinions, information and disinformation</h3>
+        <p>How opinions, information and disinformation spread across federated social media platforms.</p>
+      </div>
+    </div>
+    <div class="pubs">
+      <h3 class="label">Publications</h3>
+      <ol class="publist">
+        <li>
+          <span class="kind">Journal, 2026</span>
+          <div>
+            <cite>Transformers for Graph-based Recommender Systems: A Survey</cite>
+            <span class="authors">Zangari, L., <b>Raso, S.</b>, Tagarelli, A.</span>
+            <span class="venue">Machine Intelligence Research, 23(1):34–69, 2026.</span>
+            <a href="https://doi.org/10.1007/s11633-025-1607-8" target="_blank" rel="noopener">doi:10.1007/s11633-025-1607-8</a>
+          </div>
+        </li>
+        <li>
+          <span class="kind">Conference, 2026</span>
+          <div>
+            <cite>Scale-Dependent Cohesion of Curated Starter Packs on Bluesky</cite>
+            <span class="authors"><b>Raso, S.</b>, Arregui-Garcia, B., La Cava, L., Gallotti, R., Tagarelli, A.</span>
+            <span class="venue">Proceedings of the 15th International Conference on Complex Networks and Their Applications (COMPLEX NETWORKS 2026), Granada, Spain, 2026.</span>
+          </div>
+        </li>
+        <li>
+          <span class="kind review">Under review</span>
+          <div>
+            <cite>User-Curated Groups in a Follower Network: Bluesky Starter Packs across Scales</cite>
+            <span class="authors"><b>Raso, S.</b>, Arregui-Garcia, B., La Cava, L., Gallotti, R., Tagarelli, A.</span>
+            <span class="venue">Submitted to Online Social Networks and Media, November 2026.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="education-h">
+    <div class="sec-head">
+      <h2 id="education-h">Education</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="when">Nov 2024 to present</span>
+        <div>
+          <h3>PhD in Information and Communication Technologies</h3>
+          <p class="where">University of Calabria and Fondazione Bruno Kessler</p>
+          <p>Research topic: <cite>Study of the dynamics of opinions and information diffusion on federated social media</cite>.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Sep 2024</span>
+        <div>
+          <h3>MSc in Computer Engineering</h3>
+          <p class="where">University of Calabria</p>
+          <p>Thesis: <cite>Graph-Based Transformer Models: Performing Machine Learning Tasks in Complex Networks</cite>.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2021</span>
+        <div>
+          <h3>BSc in Computer Engineering</h3>
+          <p class="where">University of Calabria</p>
+          <p>Thesis: <cite>Non-fungible Tokens: Tecnologie e Applicazioni</cite> (non-fungible tokens: technologies and applications).</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head">
+      <h2 id="projects-h">Projects</h2>
+      <p>MSc in Computer Engineering, University of Calabria, 2021 to 2023. Group projects are kept in private repositories for now.</p>
+    </div>
+
+    <div class="area">
+      <h3>Machine learning and deep learning</h3>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status public"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>Public repository</span>
+          <span class="course">Machine and Deep Learning</span>
+          <span>A.Y. 2022/23</span>
+          <span>Individual project</span>
+        </div>
+        <div class="body">
+          <h4><a href="https://github.com/codingsr-01/negative-learning-anomaly-detection" target="_blank" rel="noopener">Anomaly detection with Negative Learning</a></h4>
+          <p>Autoencoders flag anomalies because they reconstruct them badly, yet they often learn to reconstruct anomalies too. Negative Learning uses the few labelled anomalies on purpose: training alternates a phase that lowers the reconstruction error on normal data with one that raises it on the known anomalies.</p>
+          <div class="result">ROC-AUC 0.80 to 0.99 with only 8 labelled anomalies, over 720 runs on Fashion-MNIST</div>
+          <ul class="chips"><li>TensorFlow</li><li>Keras</li><li>Python</li></ul>
+          <figure class="figure">
+            <div class="frame">
+              <img class="on-light" src="img/nl-training-light.svg" alt="Training on MNIST: in the positive phase the autoencoder learns to rebuild the normal digit 8 well; in the negative phase the same network learns to rebuild 100 labelled anomalies badly" width="876" height="487">
+              <img class="on-dark" src="img/nl-training-dark.svg" alt="" width="876" height="487">
+            </div>
+            <figcaption>Training: one autoencoder, two opposite goals. It learns to rebuild the normal digit well and the few labelled anomalies badly.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="frame">
+              <img class="on-light" src="img/nl-test-light.svg?v=2" alt="Three steps: autoencoder A is trained on the eights only and B on the eights plus 100 labelled anomalies; on the same new test images A rebuilds anomalies almost intact and misses 3 of 8, B destroys them and finds all 8; on the whole test set, with 5% false alarms, A finds 48% of the anomalies and B 84%" width="876" height="771">
+              <img class="on-dark" src="img/nl-test-dark.svg?v=2" alt="" width="876" height="771">
+            </div>
+            <figcaption>Test: the standard autoencoder (A) rebuilds anomalies too, so many of them look normal; Negative Learning (B) destroys them. With the same 5% of false alarms, A finds 48% of the anomalies and B 84%.</figcaption>
+          </figure>
+          <a class="repo-link" href="https://github.com/codingsr-01/negative-learning-anomaly-detection" target="_blank" rel="noopener">Code, results and report on GitHub</a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
+          <span class="course">Image and Video Analysis</span>
+          <span>A.Y. 2022/23</span>
+          <span>Group project, 2 students</span>
+        </div>
+        <div class="body">
+          <h4>Conditional diffusion model for face generation</h4>
+          <p>A denoising diffusion model that turns random noise into 64×64 faces with the attributes you ask for: bangs, eyeglasses, beard, smiling, young. A conditional U-Net with self-attention, classifier-free guidance and EMA weights.</p>
+          <div class="result">score 0.776 on the course's attribute classifier, best of ten training configurations</div>
+          <ul class="chips"><li>PyTorch</li><li>Python</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
+          <span class="course">Data Mining</span>
+          <span>A.Y. 2021/22</span>
+          <span>Group project, 2 students</span>
+        </div>
+        <div class="body">
+          <h4>COVID-19 mortality prediction</h4>
+          <p>Predicts whether a COVID-19 patient will die from their symptoms, status and medical history. Data cleaning, imputation and class balancing, then 15 classifiers and two neural networks compared.</p>
+          <div class="result">1,048,575 patient records from the Mexican government's open data</div>
+          <ul class="chips"><li>scikit-learn</li><li>XGBoost</li><li>Keras</li><li>pandas</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="area">
+      <h3>Big data and distributed systems</h3>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status public"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>Public repository</span>
+          <span class="course">Distributed Systems and Cloud Computing</span>
+          <span>A.Y. 2021/22</span>
+          <span>Individual project</span>
+        </div>
+        <div class="body">
+          <h4><a href="https://github.com/codingsr-01/p2p-file-sharing" target="_blank" rel="noopener">Peer-to-peer file sharing in Java</a></h4>
+          <p>A distributed file-sharing service built only with Java sockets and threads. An index server keeps track of who is online; every peer asks all the others for a file and downloads it directly from one of them, so file contents never pass through the server.</p>
+          <div class="result">deployed on a Microsoft Azure virtual machine, one Docker container per node</div>
+          <ul class="chips"><li>Java</li><li>Sockets and threads</li><li>Docker</li><li>Azure</li></ul>
+          <figure class="figure">
+            <div class="frame">
+              <img class="on-light" src="img/p2p-architecture-light.svg" alt="Architecture: an index server connected to every peer, every peer connected to every other peer, and an example where peer 1 searches all peers and downloads the file from peer 2" width="775" height="602">
+              <img class="on-dark" src="img/p2p-architecture-dark.svg" alt="" width="775" height="602">
+            </div>
+            <figcaption>Every peer registers with the index server and can reach every other peer; here peer 1 searches all of them and downloads from peer 2.</figcaption>
+          </figure>
+          <a class="repo-link" href="https://github.com/codingsr-01/p2p-file-sharing" target="_blank" rel="noopener">Code, Docker setup and report on GitHub</a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
+          <span class="course">Big Data Models and Techniques</span>
+          <span>A.Y. 2022/23</span>
+          <span>Group project, 2 students</span>
+        </div>
+        <div class="body">
+          <h4>Hurricane Harvey on Twitter</h4>
+          <p>Spark analytics and an interactive dashboard on the tweets posted during Hurricane Harvey: activity over time, hashtags, humanitarian crisis labels, where geotagged tweets come from compared with the hurricane's track, VADER sentiment and MLlib classifiers.</p>
+          <div class="result">about 3 million tweets, 27 August to 19 September 2017</div>
+          <ul class="chips"><li>PySpark</li><li>Spark MLlib</li><li>Streamlit</li><li>NLTK</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="area">
+      <h3>High-performance computing</h3>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
+          <span class="course">Architectures and Programming of Computing Systems</span>
+          <span>A.Y. 2021/22</span>
+          <span>Group project, 3 students</span>
+        </div>
+        <div class="body">
+          <h4>Fish School Search in SIMD assembly</h4>
+          <p>A swarm-optimisation algorithm written in C, with its vector maths rewritten as 16 hand-written x86 assembly kernels: SSE on 32 bit, AVX on 64 bit, with and without OpenMP.</p>
+          <div class="result">12.93 s to 1.45 s on the largest configuration, 8.9 times faster than plain C</div>
+          <ul class="chips"><li>C</li><li>x86 assembly (NASM)</li><li>SSE and AVX</li><li>OpenMP</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="area">
+      <h3>AI for games</h3>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
+          <span class="course">Artificial Intelligence</span>
+          <span>2022</span>
+          <span>Group project, 4 students</span>
+        </div>
+        <div class="body">
+          <h4>Hadron game-playing agent</h4>
+          <p>An agent for Hadron, a 9×9 placement game where the last player able to move wins. Iterative-deepening NegaScout search with a parity heuristic, plus a local referee that speaks the tournament protocol.</p>
+          <div class="result">each move chosen within the tournament's 1-second limit</div>
+          <ul class="chips"><li>Java</li><li>Python</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head">
+      <h2 id="skills-h">Skills</h2>
+    </div>
+    <div class="skills">
+      <div><span class="label">Programming</span><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>Bash</li><li>x86 assembly</li></ul></div>
+      <div><span class="label">Machine learning</span><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>scikit-learn</li><li>XGBoost</li><li>OpenCV</li></ul></div>
+      <div><span class="label">Data</span><ul class="chips"><li>Apache Spark</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul></div>
+      <div><span class="label">Query languages</span><ul class="chips"><li>SQL</li><li>Relational algebra</li><li>Datalog</li></ul></div>
+      <div><span class="label">Systems</span><ul class="chips"><li>Linux</li><li>Docker</li><li>Microsoft Azure</li><li>Git</li><li>LaTeX</li></ul></div>
+      <div><span class="label">Performance</span><ul class="chips"><li>x86 SIMD (SSE, AVX)</li><li>OpenMP</li><li>NASM</li></ul></div>
+      <div><span class="label">Spoken languages</span><ul class="chips"><li>Italian (native)</li><li>English (B2)</li><li>Spanish (A1)</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="sec-head">
+      <h2 id="contact-h">Contact</h2>
+    </div>
+    <div class="contact">
+      <div class="contact-row">
+        <span class="email" id="email">silvio.raso@dimes.unical.it</span>
+        <button class="btn" type="button" id="copy-email">Copy address</button>
+        <span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+      <div class="contact-row">
+        <a href="https://www.linkedin.com/in/silvio-raso-4aa496339" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/codingsr-01" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Silvio Raso, University of Calabria.</footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-email");
+  var out = document.getElementById("copied");
+  var addr = document.getElementById("email");
+  function selectAddress() {
+    var r = document.createRange(); r.selectNodeContents(addr);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    out.textContent = "Selected";
+  }
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr.textContent.trim()).then(function () {
+        out.textContent = "Copied";
+      }, selectAddress);
+    } else {
+      selectAddress();
+    }
+  });
+})();
+</script>
+</body>
+</html>
