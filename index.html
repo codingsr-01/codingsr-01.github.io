@@ -140,7 +140,7 @@ h1 sup { font-size: .32em; color: var(--accent); vertical-align: super; letter-s
 .email { font-family: var(--mono); font-size: 14px; }
 .abstract { display: grid; gap: 12px; }
 .abstract p { margin: 0; }
-@media (min-width: 721px) { .abstract p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; } }
+@media (min-width: 721px) { .abstract p, .sec-head p, .body p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; } }
 .kw { font-size: 15px; color: var(--muted); }
 .kw b { color: var(--ink); font-weight: 600; }
 
@@ -149,7 +149,7 @@ section { display: grid; gap: 28px; }
 .sec-head { display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 22px; position: relative; }
 .sec-head::before { content: ""; position: absolute; top: -1px; left: 0; width: 56px; height: 3px; background: var(--accent); border-radius: 0 0 3px 3px; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.35rem); letter-spacing: -.025em; }
-.sec-head p { margin: 0; color: var(--muted); max-width: 70ch; }
+.sec-head p { margin: 0; color: var(--muted); }
 
 /* ---------- research ---------- */
 .lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
@@ -206,7 +206,7 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.35rem); letter-spacing: -.025em; }
 .entry h4 { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
 .entry h4 a { color: inherit; text-decoration: none; }
 .entry h4 a:hover { color: var(--accent); }
-.body p { margin: 0; max-width: 68ch; }
+.body p { margin: 0; }
 .result {
   font-family: var(--mono); font-size: 14px; color: var(--ink);
   border-left: 3px solid var(--spark); padding: 2px 0 2px 12px; font-variant-numeric: tabular-nums;
