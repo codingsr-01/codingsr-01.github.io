@@ -139,7 +139,8 @@ h1 sup { font-size: .32em; color: var(--accent); vertical-align: super; letter-s
 
 .email { font-family: var(--mono); font-size: 14px; }
 .abstract { display: grid; gap: 12px; }
-.abstract p { margin: 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.abstract p { margin: 0; }
+@media (min-width: 721px) { .abstract p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; } }
 .kw { font-size: 15px; color: var(--muted); }
 .kw b { color: var(--ink); font-weight: 600; }
 
