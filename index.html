@@ -147,6 +147,9 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -.02em; }
 .figure .frame { background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; overflow-x: auto; }
 .figure img { display: block; width: 100%; height: auto; max-width: 100%; }
 .figure figcaption { font-size: 14px; color: var(--muted); }
+/* on wide screens figures use the meta column too, so their labels stay readable */
+@media (min-width: 721px) { .figure { margin-left: calc(-1 * (210px + 36px)); } }
+@media (max-width: 720px) { .figure figcaption::after { content: " Tap the figure to open it at full size."; } }
 .repo-link { font-weight: 600; width: fit-content; }
 
 /* theme-aware figures: same selectors as the colour tokens */
@@ -320,15 +323,15 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
           <ul class="chips"><li>TensorFlow</li><li>Keras</li><li>Python</li></ul>
           <figure class="figure">
             <div class="frame">
-              <img class="on-light" src="img/nl-training-light.svg" alt="Training on MNIST: in the positive phase the autoencoder learns to rebuild the normal digit 8 well; in the negative phase the same network learns to rebuild 100 labelled anomalies badly" width="876" height="487">
-              <img class="on-dark" src="img/nl-training-dark.svg" alt="" width="876" height="487">
+              <a class="on-light" href="img/nl-training-light.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/nl-training-light.svg" alt="Training on MNIST: in the positive phase the autoencoder learns to rebuild the normal digit 8 well; in the negative phase the same network learns to rebuild 100 labelled anomalies badly" width="876" height="487"></a>
+              <a class="on-dark" href="img/nl-training-dark.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/nl-training-dark.svg" alt="" width="876" height="487"></a>
             </div>
             <figcaption>Training: one autoencoder, two opposite goals. It learns to rebuild the normal digit well and the few labelled anomalies badly.</figcaption>
           </figure>
           <figure class="figure">
             <div class="frame">
-              <img class="on-light" src="img/nl-test-light.svg?v=2" alt="Three steps: autoencoder A is trained on the eights only and B on the eights plus 100 labelled anomalies; on the same new test images A rebuilds anomalies almost intact and misses 3 of 8, B destroys them and finds all 8; on the whole test set, with 5% false alarms, A finds 48% of the anomalies and B 84%" width="876" height="771">
-              <img class="on-dark" src="img/nl-test-dark.svg?v=2" alt="" width="876" height="771">
+              <a class="on-light" href="img/nl-test-light.svg?v=2" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/nl-test-light.svg?v=2" alt="Three steps: autoencoder A is trained on the eights only and B on the eights plus 100 labelled anomalies; on the same new test images A rebuilds anomalies almost intact and misses 3 of 8, B destroys them and finds all 8; on the whole test set, with 5% false alarms, A finds 48% of the anomalies and B 84%" width="876" height="771"></a>
+              <a class="on-dark" href="img/nl-test-dark.svg?v=2" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/nl-test-dark.svg?v=2" alt="" width="876" height="771"></a>
             </div>
             <figcaption>Test: the standard autoencoder (A) rebuilds anomalies too, so many of them look normal; Negative Learning (B) destroys them. With the same 5% of false alarms, A finds 48% of the anomalies and B 84%.</figcaption>
           </figure>
@@ -384,8 +387,8 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
           <ul class="chips"><li>Java</li><li>Sockets and threads</li><li>Docker</li><li>Azure</li></ul>
           <figure class="figure">
             <div class="frame">
-              <img class="on-light" src="img/p2p-architecture-light.svg" alt="Architecture: an index server connected to every peer, every peer connected to every other peer, and an example where peer 1 searches all peers and downloads the file from peer 2" width="775" height="602">
-              <img class="on-dark" src="img/p2p-architecture-dark.svg" alt="" width="775" height="602">
+              <a class="on-light" href="img/p2p-architecture-light.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/p2p-architecture-light.svg" alt="Architecture: an index server connected to every peer, every peer connected to every other peer, and an example where peer 1 searches all peers and downloads the file from peer 2" width="775" height="602"></a>
+              <a class="on-dark" href="img/p2p-architecture-dark.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/p2p-architecture-dark.svg" alt="" width="775" height="602"></a>
             </div>
             <figcaption>Every peer registers with the index server and can reach every other peer; here peer 1 searches all of them and downloads from peer 2.</figcaption>
           </figure>
