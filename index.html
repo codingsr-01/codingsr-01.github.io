@@ -216,6 +216,8 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.35rem); letter-spacing: -.025em; }
 .figure { margin: 8px 0 0; display: grid; gap: 8px; }
 .figure .frame { background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; overflow-x: auto; }
 .figure img { display: block; width: 100%; height: auto; max-width: 100%; }
+.figure .narrow img { max-width: 680px; margin-inline: auto; }
+.entry { scroll-margin-top: 76px; }
 .figure figcaption { font-size: 14px; color: var(--muted); }
 /* on wide screens figures use the meta column too, so their labels stay readable */
 @media (min-width: 721px) { .figure { margin-left: calc(-1 * (210px + 36px)); } }
@@ -314,7 +316,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
     <div class="abstract">
       <span class="label">Abstract</span>
       <p>I am a PhD student in Information and Communication Technologies at DIMES, the Department of Computer Engineering, Modeling, Electronics and Systems Engineering of the University of Calabria, where I received my MSc in Computer Engineering in 2024. I am a computer engineer focused on opinion dynamics and information diffusion across federated social media platforms. My research combines machine learning, complex networks and social media analysis to build models that help understand online communication and behavior.</p>
-      <p>Below are my MSc projects, from deep generative models and anomaly detection to big-data analytics, peer-to-peer systems, hand-written SIMD code and game-playing agents. Each one is on GitHub with an abstract, its results and the instructions to run it.</p>
+      <p>Below are my MSc thesis and projects, from graph Transformers, deep generative models and anomaly detection to big-data analytics, peer-to-peer systems, hand-written SIMD code and game-playing agents. Each one is on GitHub with an abstract, its results and the instructions to run it.</p>
       <p class="kw"><b>Keywords:</b> graph-based Transformers, decentralized online social networks, federated social media, opinion dynamics, information diffusion, disinformation, complex networks, machine learning</p>
     </div>
   </section>
@@ -328,7 +330,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
       <div class="line">
         <span class="label">Models</span>
         <h3>Graph-based Transformers</h3>
-        <p>Definition and development of Transformer models for graph-structured data, as part of machine learning for networked data analysis.</p>
+        <p>Definition and development of Transformer models for graph-structured data, as part of machine learning for networked data analysis. The topic of my <a href="#msc-thesis">MSc thesis</a>.</p>
       </div>
       <div class="line">
         <span class="label">Platforms</span>
@@ -391,7 +393,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
         <div>
           <h3>MSc in Computer Engineering</h3>
           <p class="where">University of Calabria</p>
-          <p>Thesis: <cite>Graph-Based Transformer Models: Performing Machine Learning Tasks in Complex Networks</cite>.</p>
+          <p>Thesis: <cite>Graph-Based Transformer Models: Performing Machine Learning Tasks in Complex Networks</cite>. Supervisor: Prof. Andrea Tagarelli; co-supervisor: Lorenzo Zangari. <a href="#msc-thesis">Explained in Projects</a>.</p>
         </div>
       </li>
       <li>
@@ -408,7 +410,42 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
   <section id="projects" aria-labelledby="projects-h">
     <div class="sec-head">
       <h2 id="projects-h">Projects</h2>
-      <p>MSc in Computer Engineering, University of Calabria, 2021 to 2023. Group projects are kept in private repositories for now.</p>
+      <p>MSc in Computer Engineering, University of Calabria, 2021 to 2024: the thesis, then the course projects. The thesis and the group projects are kept in private repositories for now.</p>
+    </div>
+
+    <div class="area">
+      <h3>MSc thesis</h3>
+
+      <article class="entry" id="msc-thesis">
+        <div class="meta">
+          <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
+          <span class="course">MSc thesis</span>
+          <span>A.Y. 2023/24</span>
+          <span>Supervisor: Prof. Andrea Tagarelli</span>
+          <span>Co-supervisor: Lorenzo Zangari</span>
+        </div>
+        <div class="body">
+          <h4>Graph-based Transformers for node classification</h4>
+          <p>Graph neural networks learn from each node's neighbours, while Transformers let every node attend to every other. The thesis compares four ways of combining them: attention over graph neighbours, a Transformer followed by a GNN, a GNN followed by a Transformer, and the two in parallel. Each uses GCN, GAT, GraphSAGE or GIN layers and a sentence embedding of each node's text, on IMDb movie graphs and on a sample of the ogbn-arxiv citation graph.</p>
+          <p>A later audit of the code found that the thesis numbers cannot rank the architectures. In 18 of the 52 runs the model always predicts the largest class. The arXiv sample was built with the wrong edges, and the combined IMDb graph lets the same movie be in both training and test. The repository keeps the thesis code and results as they were, and documents each problem with a script that reproduces it.</p>
+          <div class="result">Best test accuracy in the thesis: 67.1% on IMDb, 81.4% on arXiv. None of the 484 edges of the arXiv sample is a real citation</div>
+          <ul class="chips"><li>PyTorch Geometric</li><li>PyTorch</li><li>Sentence Transformers</li><li>Python</li></ul>
+          <figure class="figure">
+            <div class="frame">
+              <a class="on-light" href="img/thesis-architectures-light.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-architectures-light.svg" alt="The four architectures: two TransformerConv layers; a Transformer encoder then GNN layers; GNN layers then a Transformer encoder; Transformer and GNN in parallel. Only the TransformerConv and GNN layers use the graph" width="876" height="439"></a>
+              <a class="on-dark" href="img/thesis-architectures-dark.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-architectures-dark.svg" alt="" width="876" height="439"></a>
+            </div>
+            <figcaption>The four architectures. Blue blocks use the graph; in the orange Transformer blocks every node attends to every other node, and the edges are not used.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="frame narrow">
+              <a class="on-light" href="img/thesis-results-light.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-light.svg" alt="Test accuracy of the 13 model variants on four graphs, as reported in the thesis. Best: 56.8 on MAM, 67.1 on MDM, 58.3 on MAM+MDM, 81.4 on arXiv. 18 of 52 cells equal the share of the largest class and are greyed out" width="647" height="526"></a>
+              <a class="on-dark" href="img/thesis-results-dark.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-dark.svg" alt="" width="647" height="526"></a>
+            </div>
+            <figcaption>Test accuracy reported in the thesis. Grey cells are runs that always predict the largest class. MAM and MDM link movies that share an actor or a director.</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
 
     <div class="area">
