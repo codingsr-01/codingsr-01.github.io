@@ -425,10 +425,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
           <span>Co-supervisor: Lorenzo Zangari</span>
         </div>
         <div class="body">
-          <h4>Graph-based Transformers for node classification</h4>
+          <h4>Graph-Based Transformer Models: Performing Machine Learning Tasks in Complex Networks</h4>
           <p>Graph neural networks learn from each node's neighbours, while Transformers let every node attend to every other. The thesis compares four ways of combining them: attention over graph neighbours, a Transformer followed by a GNN, a GNN followed by a Transformer, and the two in parallel. Each uses GCN, GAT, GraphSAGE or GIN layers and a sentence embedding of each node's text, on IMDb movie graphs and on a sample of the ogbn-arxiv citation graph.</p>
-          <p>A later audit of the code found that the thesis numbers cannot rank the architectures. In 18 of the 52 runs the model always predicts the largest class. The arXiv sample was built with the wrong edges, and the combined IMDb graph lets the same movie be in both training and test. The repository keeps the thesis code and results as they were, and documents each problem with a script that reproduces it.</p>
-          <div class="result">Best test accuracy in the thesis: 67.1% on IMDb, 81.4% on arXiv. None of the 484 edges of the arXiv sample is a real citation</div>
+          <div class="result">Best test accuracy in the thesis: 67.1% on IMDb, 81.4% on arXiv</div>
+          <p>A later audit of the code found that these numbers cannot be used to rank the architectures. In 18 of the 52 runs the model always gives the same answer, the most common class. In the arXiv sample the links between papers should be citations, but an indexing bug made every one of them wrong, so on arXiv the models learn from each paper's own features and text, not from the graph. The combined IMDb graph lets the same movie be in both training and test. The repository keeps the thesis code and results as they were, and documents each problem with a script that reproduces it.</p>
           <ul class="chips"><li>PyTorch Geometric</li><li>PyTorch</li><li>Sentence Transformers</li><li>Python</li></ul>
           <figure class="figure">
             <div class="frame">
@@ -438,11 +438,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
             <figcaption>The four architectures. Blue blocks use the graph; in the orange Transformer blocks every node attends to every other node, and the edges are not used.</figcaption>
           </figure>
           <figure class="figure">
-            <div class="frame narrow">
-              <a class="on-light" href="img/thesis-results-light.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-light.svg" alt="Test accuracy of the 13 model variants on four graphs, as reported in the thesis. Best: 56.8 on MAM, 67.1 on MDM, 58.3 on MAM+MDM, 81.4 on arXiv. 18 of 52 cells equal the share of the largest class and are greyed out" width="647" height="526"></a>
-              <a class="on-dark" href="img/thesis-results-dark.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-dark.svg" alt="" width="647" height="526"></a>
+            <div class="frame">
+              <a class="on-light" href="img/thesis-results-light.svg?v=2" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-light.svg?v=2" alt="Test accuracy of the 13 models on each of the four graphs, one dot per model, as reported in the thesis. Best: 56.8 with Parallel + GIN on IMDb movies sharing an actor, 67.1 with Parallel + GCN on movies sharing a director, 58.3 with Parallel + GIN on both kinds of link, 81.4 with Transformer then GAT on arXiv. 18 of the 52 models always predict the most common class and score exactly its share: 39.3, 50.3, 43.5 and 38.5" width="876" height="462"></a>
+              <a class="on-dark" href="img/thesis-results-dark.svg?v=2" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-dark.svg?v=2" alt="" width="876" height="462"></a>
             </div>
-            <figcaption>Test accuracy reported in the thesis. Grey cells are runs that always predict the largest class. MAM and MDM link movies that share an actor or a director.</figcaption>
+            <figcaption>Test accuracy reported in the thesis, one dot per model. Grey dots are models that always predict the most common class: their accuracy is just that class's share of the test set, so they show nothing about the architecture.</figcaption>
           </figure>
         </div>
       </article>
