@@ -240,8 +240,10 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.35rem); letter-spacing: -.025em; }
 :root[data-theme="light"] .on-dark { display: none !important; }
 
 /* ---------- skills & contact ---------- */
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px 32px; }
-.skills div { display: grid; gap: 8px; align-content: start; }
+.skills { list-style: none; margin: 0; padding: 0; display: grid; }
+.skills > li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 36px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); }
+.skills > li:last-child { border-bottom: 1px solid var(--rule); }
+@media (max-width: 720px) { .skills > li { grid-template-columns: 1fr; } }
 .contact {
   display: grid; gap: 14px; padding: 24px; border-radius: 14px; background: var(--hero); border: 1px solid var(--rule);
 }
@@ -442,28 +444,21 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
           </figure>
           <figure class="figure">
             <div class="frame">
-              <a class="on-light" href="img/thesis-results-light.svg?v=3" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-light.svg?v=3" alt="Test accuracy of the 13 models on the four graphs. Rows: the four architectures, with GCN, GAT, GraphSAGE or GIN layers. Columns: IMDb movies sharing an actor, sharing a director, or both, and the arXiv sample. Best: Parallel with GIN 56.8 on movies sharing an actor, Parallel with GCN 67.1 on movies sharing a director, Parallel with GIN 58.3 on both, Transformer then GAT 81.4 on arXiv" width="876" height="606"></a>
-              <a class="on-dark" href="img/thesis-results-dark.svg?v=3" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-dark.svg?v=3" alt="" width="876" height="606"></a>
+              <a class="on-light" href="img/thesis-results-light.svg?v=4" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-light.svg?v=4" alt="Test accuracy of the 13 models on the four graphs. Rows: the four architectures, with GCN, GAT, GraphSAGE or GIN layers. Columns: IMDb movies sharing an actor, sharing a director, or both, and the arXiv sample. Best: Parallel with GIN 56.8 on movies sharing an actor, Parallel with GCN 67.1 on movies sharing a director, Parallel with GIN 58.3 on both, Transformer then GAT 81.4 on arXiv" width="876" height="606"></a>
+              <a class="on-dark" href="img/thesis-results-dark.svg?v=4" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-results-dark.svg?v=4" alt="" width="876" height="606"></a>
             </div>
-            <figcaption>Results of the thesis. Each row is one model: one of the four architectures above, with its GNN layers. Each column is one graph. Each number is the test accuracy, the percentage of test nodes whose class the model predicts correctly; the scale under the table shows how colour follows it. Bold: the best model on each graph.</figcaption>
+            <figcaption>Results of the thesis. Each row is one model: one of the four architectures above, with its GNN layers. Each column is one graph. Each number is the test accuracy, the percentage of test nodes whose class the model predicts correctly; the scale under the table shows how colour follows it. Outlined: the best model on each graph.</figcaption>
           </figure>
           <section class="later" aria-labelledby="msc-thesis-later">
             <h5 id="msc-thesis-later">Later considerations</h5>
-            <p>After the thesis I went back over its code and found problems that the thesis did not see. They do not change what the thesis set out to do, but they mean that its numbers cannot be used to rank the architectures:</p>
+            <p>Rereading the code after the thesis, I found four problems. Because of them, the results above cannot say which architecture is best.</p>
             <ul>
-              <li>18 of the 52 models give the same answer for every node, the most common class: the grey dots below.</li>
-              <li>In the arXiv sample the links between papers should be citations, but an indexing bug replaced them, so on arXiv the models did not learn from the graph.</li>
-              <li>The graph that combines both kinds of IMDb links contains each movie twice, so the same movie can be in both training and test.</li>
-              <li>Early stopping saves the best weights but never restores them, and each configuration was run once, without fixed seeds.</li>
+              <li><strong>Models that learn nothing.</strong> 18 of the 52 always predict the same class, so their accuracy only reflects how common that class is.</li>
+              <li><strong>Wrong links on arXiv.</strong> An indexing bug replaced the citations between papers, so on arXiv the models never used the real graph.</li>
+              <li><strong>Repeated movies.</strong> The combined IMDb graph contains each movie twice, so the same movie can be in both training and test.</li>
+              <li><strong>Fragile training.</strong> The best weights found during training are never restored, and each model was trained only once, so small gaps can be chance.</li>
             </ul>
-            <p>These considerations are kept in a separate branch of the repository, with a script that reproduces each problem. The main branch keeps the thesis as it was.</p>
-            <figure class="figure">
-              <div class="frame">
-                <a class="on-light" href="img/thesis-runs-light.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-runs-light.svg" alt="The same 52 test accuracies, one dot per model, one row per graph. Grey dots are the models that give the same answer for every node: 3 of 13 on movies sharing an actor, 7 of 13 on movies sharing a director, 5 of 13 on both kinds of link and 3 of 13 on arXiv. Each grey stack sits on a dashed line at the share of the most common class: 39.3, 50.3, 43.5 and 38.5" width="876" height="482"></a>
-                <a class="on-dark" href="img/thesis-runs-dark.svg" target="_blank" rel="noopener" title="Open the figure at full size"><img src="img/thesis-runs-dark.svg" alt="" width="876" height="482"></a>
-              </div>
-              <figcaption>The same results, one dot per model: further right means more test nodes classified correctly. Grey dots are models that give the same answer for every node, the most common class, so their accuracy is just the share of that class (dashed line) and says nothing about the architecture.</figcaption>
-            </figure>
+            <p>They are documented in a separate branch of the repository, each with a script that reproduces it.</p>
           </section>
         </div>
       </article>
@@ -618,15 +613,15 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
     <div class="sec-head">
       <h2 id="skills-h">Skills</h2>
     </div>
-    <div class="skills">
-      <div><span class="label">Programming</span><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>Bash</li><li>x86 assembly</li></ul></div>
-      <div><span class="label">Machine learning</span><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>scikit-learn</li><li>XGBoost</li><li>OpenCV</li></ul></div>
-      <div><span class="label">Data</span><ul class="chips"><li>Apache Spark</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul></div>
-      <div><span class="label">Query languages</span><ul class="chips"><li>SQL</li><li>Relational algebra</li><li>Datalog</li></ul></div>
-      <div><span class="label">Systems</span><ul class="chips"><li>Linux</li><li>Docker</li><li>Microsoft Azure</li><li>Git</li><li>LaTeX</li></ul></div>
-      <div><span class="label">Performance</span><ul class="chips"><li>x86 SIMD (SSE, AVX)</li><li>OpenMP</li><li>NASM</li></ul></div>
-      <div><span class="label">Spoken languages</span><ul class="chips"><li>Italian (native)</li><li>English (B2)</li><li>Spanish (A1)</li></ul></div>
-    </div>
+    <ul class="skills">
+      <li><span class="label">Machine learning</span><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>scikit-learn</li><li>XGBoost</li><li>OpenCV</li></ul></li>
+      <li><span class="label">Data</span><ul class="chips"><li>Apache Spark</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul></li>
+      <li><span class="label">Programming</span><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>x86 assembly (NASM)</li><li>Bash</li></ul></li>
+      <li><span class="label">Query languages</span><ul class="chips"><li>SQL</li><li>Relational algebra</li><li>Datalog</li></ul></li>
+      <li><span class="label">High-performance computing</span><ul class="chips"><li>x86 SIMD (SSE, AVX)</li><li>OpenMP</li></ul></li>
+      <li><span class="label">Systems and tools</span><ul class="chips"><li>Linux</li><li>Git</li><li>Docker</li><li>Microsoft Azure</li><li>LaTeX</li></ul></li>
+      <li><span class="label">Spoken languages</span><ul class="chips"><li>Italian (native)</li><li>English (B2)</li><li>Spanish (A1)</li></ul></li>
+    </ul>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
