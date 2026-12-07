@@ -500,6 +500,22 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
       <article class="entry">
         <div class="meta">
           <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
+          <span class="course">Social Network and Media Analysis</span>
+          <span>A.Y. 2022/23</span>
+          <span>Group project, 2 students</span>
+        </div>
+        <div class="body">
+          <h4>Graph Transformer for genre classification on IMDb</h4>
+          <p>Do the actors and directors that TV series share help to guess their genre, beyond what the plot says? A Graph Transformer, in which each series attends to the series it shares an actor or a director with, labels 3,033 IMDb series as action, comedy or drama. It is compared with a GCN and with a network that reads only the plot, on four ways of combining the two graphs, five runs each.</p>
+          <p>The plot carries almost all of the information: half of the series share no actor or director with any other, and up to 40% of the links join series of different genres. The Graph Transformer matches the plot-only network, while the GCN, which averages each series with its neighbours, gets worse precisely on the linked series.</p>
+          <div class="result">94.0% test accuracy with both graphs, 93.4% from the plot alone</div>
+          <ul class="chips"><li>DGL</li><li>PyTorch</li><li>Python</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <span class="status private"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg>Private repository</span>
           <span class="course">Image and Video Analysis</span>
           <span>A.Y. 2022/23</span>
           <span>Group project, 2 students</span>
