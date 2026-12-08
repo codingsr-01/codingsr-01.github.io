@@ -451,14 +451,15 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
           </figure>
           <section class="later" aria-labelledby="msc-thesis-later">
             <h5 id="msc-thesis-later">Later considerations</h5>
-            <p>Rereading the code after the thesis, I found four problems. Because of them, the results above cannot say which architecture is best.</p>
+            <p>Rereading the code and the data after the thesis, I found problems that mean the results above cannot say which architecture is best.</p>
             <ul>
+              <li><strong>Inputs from other titles.</strong> On IMDb, the features and the plot that each title received belong to other titles, so only the links between titles could help. Giving each title the most common genre among its neighbours already matches the best models: 58.8% with shared actors and 67.3% with shared directors, against 56.8% and 67.1%.</li>
+              <li><strong>Wrong links and missing text on arXiv.</strong> An indexing bug replaced the citations between papers, and another left 4,658 of the 5,000 papers without their text, so the models learned only from each paper's own features. A simple linear model on those features reaches 80.8%, against 81.4%.</li>
               <li><strong>Models that learn nothing.</strong> 18 of the 52 always predict the same class, so their accuracy only reflects how common that class is.</li>
-              <li><strong>Wrong links on arXiv.</strong> An indexing bug replaced the citations between papers, so on arXiv the models never used the real graph.</li>
-              <li><strong>Repeated movies.</strong> The combined IMDb graph contains each movie twice, so the same movie can be in both training and test.</li>
+              <li><strong>Repeated and misplaced titles.</strong> The combined IMDb graph contains 393 titles twice, so the same title can be in both training and test, and a numbering clash attaches 17% of the actor links to the wrong titles.</li>
               <li><strong>Fragile training.</strong> The best weights found during training are never restored, and each model was trained only once, so small gaps can be chance.</li>
             </ul>
-            <p>They are documented in a separate branch of the repository, each with a script that reproduces it.</p>
+            <p>The IMDb titles are also TV series rather than movies. Everything is documented in a separate branch of the repository, each problem with a script that reproduces it.</p>
           </section>
         </div>
       </article>
