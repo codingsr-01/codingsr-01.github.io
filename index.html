@@ -219,8 +219,9 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.35rem); letter-spacing: -.025em; }
 .figure .narrow img { max-width: 680px; margin-inline: auto; }
 .entry { scroll-margin-top: 76px; }
 .figure figcaption { font-size: 14px; color: var(--muted); }
-/* on wide screens figures use the meta column too, so their labels stay readable */
-@media (min-width: 721px) { .figure { margin-left: calc(-1 * (210px + 36px)); } }
+.note { border-left: 3px solid var(--spark); padding: 2px 0 2px 12px; }
+/* on wide screens figures use the meta column too, so their labels stay readable; a note under them follows */
+@media (min-width: 721px) { .figure, .body .note { margin-left: calc(-1 * (210px + 36px)); } }
 @media (max-width: 720px) { .figure figcaption::after { content: " Tap the figure to open it at full size."; } }
 .repo-link { font-weight: 600; width: fit-content; }
 .repo-link::after { content: " \2192"; }
@@ -446,7 +447,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
             </div>
             <figcaption>Results of the thesis. Each row is one model: one of the four architectures above, with its GNN layers. Each column is one graph. Each number is the test accuracy, the percentage of test nodes whose class the model predicts correctly; the scale under the table shows how colour follows it. Outlined: the best model on each graph.</figcaption>
           </figure>
-          <p>After graduating I went back to the code and the data to check them, and I am re-running the experiments with the problems I found fixed.</p>
+          <p class="note">After graduating I went back to the code and the data to check them, and I am re-running the experiments with the problems I found fixed.</p>
         </div>
       </article>
     </div>
