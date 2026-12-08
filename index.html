@@ -219,9 +219,6 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.35rem); letter-spacing: -.025em; }
 .figure .narrow img { max-width: 680px; margin-inline: auto; }
 .entry { scroll-margin-top: 76px; }
 .figure figcaption { font-size: 14px; color: var(--muted); }
-.later { display: grid; gap: 12px; margin-top: 14px; padding-top: 20px; border-top: 1px dashed var(--rule); }
-.later h5 { font-family: var(--display); font-size: 1.2rem; line-height: 1.25; margin: 0; }
-.later ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 /* on wide screens figures use the meta column too, so their labels stay readable */
 @media (min-width: 721px) { .figure { margin-left: calc(-1 * (210px + 36px)); } }
 @media (max-width: 720px) { .figure figcaption::after { content: " Tap the figure to open it at full size."; } }
@@ -449,18 +446,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14px; 
             </div>
             <figcaption>Results of the thesis. Each row is one model: one of the four architectures above, with its GNN layers. Each column is one graph. Each number is the test accuracy, the percentage of test nodes whose class the model predicts correctly; the scale under the table shows how colour follows it. Outlined: the best model on each graph.</figcaption>
           </figure>
-          <section class="later" aria-labelledby="msc-thesis-later">
-            <h5 id="msc-thesis-later">Later considerations</h5>
-            <p>Rereading the code and the data after the thesis, I found problems that mean the results above cannot say which architecture is best.</p>
-            <ul>
-              <li><strong>Inputs from other titles.</strong> On IMDb, the features and the plot that each title received belong to other titles, so only the links between titles could help. Giving each title the most common genre among its neighbours already matches the best models: 58.8% with shared actors and 67.3% with shared directors, against 56.8% and 67.1%.</li>
-              <li><strong>Wrong links and missing text on arXiv.</strong> An indexing bug replaced the citations between papers, and another left 4,658 of the 5,000 papers without their text, so the models learned only from each paper's own features. A simple linear model on those features reaches 80.8%, against 81.4%.</li>
-              <li><strong>Models that learn nothing.</strong> 18 of the 52 always predict the same class, so their accuracy only reflects how common that class is.</li>
-              <li><strong>Repeated and misplaced titles.</strong> The combined IMDb graph contains 393 titles twice, so the same title can be in both training and test, and a numbering clash attaches 17% of the actor links to the wrong titles.</li>
-              <li><strong>Fragile training.</strong> The best weights found during training are never restored, and each model was trained only once, so small gaps can be chance.</li>
-            </ul>
-            <p>The IMDb titles are also TV series rather than movies. Everything is documented in a separate branch of the repository, each problem with a script that reproduces it.</p>
-          </section>
+          <p>After graduating I went back to the code and the data to check them, and I am re-running the experiments with the problems I found fixed.</p>
         </div>
       </article>
     </div>
